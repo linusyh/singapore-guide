@@ -218,29 +218,22 @@
     groupNavEl.innerHTML = "";
 
     groups.forEach((group) => {
+      const isActive = activeGroupId === group.id;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "group-pill" + (activeGroupId === group.id ? " active" : "");
+      btn.className = "group-pill" + (isActive ? " active" : "");
       btn.style.setProperty("--pill-color", group.color);
+      btn.setAttribute("aria-pressed", String(isActive));
       btn.innerHTML = `
         <span>${group.emoji}</span>
         <span>${group.name}</span>
         <span class="pill-count">${group.places.length}</span>
       `;
-      btn.addEventListener("click", () => selectGroup(group.id));
+      btn.addEventListener("click", () => {
+        selectGroup(activeGroupId === group.id ? "all" : group.id);
+      });
       groupNavEl.appendChild(btn);
     });
-
-    const allBtn = document.createElement("button");
-    allBtn.type = "button";
-    allBtn.className = "group-pill" + (activeGroupId === "all" ? " active" : "");
-    allBtn.style.setProperty("--pill-color", "#1F2421");
-    allBtn.innerHTML = `
-      <span>All</span>
-      <span class="pill-count">${allPlaces.length}</span>
-    `;
-    allBtn.addEventListener("click", () => selectGroup("all"));
-    groupNavEl.appendChild(allBtn);
   }
 
   function renderPlacesList() {

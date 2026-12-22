@@ -36,6 +36,15 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+.sidebar,
+.place-card {
+  touch-action: manipulation;
 }
 
 .app-shell {

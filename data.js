@@ -11,13 +11,7 @@ window.GUIDE_CONFIG = {
   subtitle: "My favourite spots & what to order when you visit",
   defaultCenter: [1.305, 103.825],
   defaultZoom: 12,
-  homeBase: {
-    name: "Your hotel (near IKEA Alexandra)",
-    subtitle: "317 Alexandra Rd · Approximate location",
-    coords: [1.2869, 103.8068],
-    note: "Approximate pin for where you're staying so it's easy to see how close each spot is.",
-    mapsUrl: "https://maps.google.com/?q=IKEA+Alexandra+Singapore",
-  },
+  homeBase: null,
 };
 
 window.GUIDE_GROUPS = [
@@ -313,7 +307,7 @@ window.GUIDE_GROUPS = [
     name: "Nature & Walks",
     emoji: "🌿",
     color: "#2E6F95",
-    description: "My 8 favourite parks & walks across Singapore — several right near your hotel.",
+    description: "My 8 favourite parks & walks across Singapore.",
     places: [
       {
         id: "henderson-waves",
@@ -324,7 +318,7 @@ window.GUIDE_GROUPS = [
         hours: "Open 24 hrs (lit 7pm–7am)",
         price: "Free",
         mapsUrl: "https://maps.google.com/?q=Henderson+Waves+Singapore",
-        note: "Really pretty bridge and a very famous tourist spot — especially quite pretty at night, and very close to where you're staying.",
+        note: "Really pretty bridge and a very famous tourist spot — especially quite pretty at night.",
         highlights: [],
       },
       {
@@ -336,7 +330,7 @@ window.GUIDE_GROUPS = [
         hours: "Open 24 hrs",
         price: "Free",
         mapsUrl: "https://maps.google.com/?q=Mount+Faber+Park+Singapore",
-        note: "In my opinion, one of the best views of Singapore — very close to the city centre and where you're staying.",
+        note: "In my opinion, one of the best views of Singapore — very close to the city centre.",
         highlights: [],
       },
       {
