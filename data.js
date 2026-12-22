@@ -7,7 +7,7 @@
  */
 
 window.GUIDE_CONFIG = {
-  title: "Singapore, for you",
+  title: "Singapore for you!",
   subtitle: "My favourite spots & what to order when you visit",
   defaultCenter: [1.305, 103.825],
   defaultZoom: 12,
