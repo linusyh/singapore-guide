@@ -61,6 +61,7 @@
   let tileErrorCount = 0;
 
   // DOM refs
+  const appShellEl = document.querySelector(".app-shell");
   const titleEl = document.getElementById("guide-title");
   const subtitleEl = document.getElementById("guide-subtitle");
   const groupNavEl = document.getElementById("group-nav");
@@ -619,6 +620,12 @@
     }
   }
 
+  function scrollMobileTop() {
+    if (window.innerWidth <= 820 && appShellEl && appShellEl.scrollTop > 10) {
+      appShellEl.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   function selectGroup(groupId, options = {}) {
     activeGroupId = groupId;
     selectedPlaceId = null;
@@ -627,6 +634,7 @@
     showListView();
     renderMarkers();
     flyToActiveGroup(Boolean(options.instant));
+    scrollMobileTop();
   }
 
   function selectPlace(placeId) {
@@ -635,6 +643,7 @@
     selectedPlaceId = place.id;
     renderDetailView(place);
     updatePinStates();
+    scrollMobileTop();
 
     if (map) {
       if (Array.isArray(place.areaCoords) && place.areaCoords.length >= 3) {
